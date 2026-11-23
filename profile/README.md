@@ -12,6 +12,8 @@ Most governance systems monitor behavior, generate warnings, or audit after exec
 
 > deterministic admissibility at the execution boundary
 
+The testable claim is narrower: the authority a system enforces should provably match what a human actually approved — clause by clause, with unsupported meaning blocking issuance instead of being silently dropped. That is the property currently under test.
+
 ## What this is
 
 A hobby project, built in the open, direction play-it-by-ear. The thesis: an AI can propose anything, but the proposal either commits or it doesn't — decided against a compiled authority contract, before it runs. No pilot, no customer, no promises beyond the code that's actually published.
