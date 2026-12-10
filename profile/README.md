@@ -4,7 +4,7 @@
 
 # Waveframe Labs
 
-Deterministic execution governance for AI and automated systems — deciding whether a proposed action is *allowed* to execute before it reaches production.
+Deterministic execution governance for AI and automated systems — deciding whether a proposed action is *allowed* to execute before the wrapped operation runs.
 
 > Evaluation is not authorization.
 
@@ -14,53 +14,29 @@ Most governance systems monitor behavior, generate warnings, or audit after exec
 
 The testable claim is narrower: the authority a system enforces should provably match what a human actually approved — clause by clause, with unsupported meaning blocking issuance instead of being silently dropped. That is the property currently under test.
 
-## What this is
+## What you can try
 
-A hobby project, built in the open, direction play-it-by-ear. The thesis: an AI can propose anything, but the proposal either commits or it doesn't — decided against a compiled authority contract, before it runs. No pilot, no customer, no promises beyond the code that's actually published.
+Waveframe Labs is an independent research and open-source engineering project. The easiest way to try the workflow is the [public Ledger evaluation package](https://github.com/Waveframe-Labs/waveframe-ledger-evaluation), an early local preview for repository file-edit policies.
 
-## What's live now
+- [**Governance Ledger 0.9.2**](https://pypi.org/project/governance-ledger/0.9.2/) records reviewed policy meaning and issues versioned authority for supported policies.
+- [**Waveframe Guard 0.19.1**](https://pypi.org/project/waveframe-guard/0.19.1/) checks a proposed action against approved authority before calling the operation it wraps.
+- **Ledger Workspace 0.2.0a2** is the local evaluation interface: inspect a policy, confirm its supported permissions, and export a package for consistency verification. This preview does not authenticate the recorded approver or approval time.
 
-- **Waveframe Ledger 0.9.1** — governance source text turned into deterministic, reviewable authority. Published to PyPI, November 2026.
-- **Waveframe Guard 0.19.1** — the runtime enforcement SDK. Wraps execution, evaluates admissibility, blocks invalid actions locally — and keeps enforcing during Cloud outages. Published to PyPI, November 2026.
-- **Policy translation** — the current work: turning governance policy into compiled contracts that Ledger and Guard enforce.
-
-The hosted Cloud pilot is retired. Cloud survives in the repos as the registry/audit design, not as a running service.
+The hosted Cloud pilot is retired. The local evaluation does not require a hosted Waveframe service.
 
 ## How it fits together
 
-```text
-Governance Source
-        ↓
-Governance-Ledger
-        ↓
-Contract Compiler
-        ↓
-Compiled Authority Contract
-        ↓
-Proposal Normalizer
-        ↓
-Canonical Proposal
-        ↓
-CRI-CORE
-        ↓
-COMMIT ALLOWED / BLOCKED
-        ↓
-Waveframe Guard
-        ↓
-Production System
-```
+A human reviews the source policy and confirms its supported meaning in Workspace. Ledger records that decision and uses the Contract Compiler to produce deterministic authority. At runtime, Guard checks a proposed action against that authority before allowing the wrapped operation to run. The Proposal Normalizer and CRI-CORE provide proposal and evaluation components in the wider architecture.
 
-CRI-CORE is the deterministic enforcement kernel: it evaluates compiled contracts, canonical proposals, and runtime context, and returns `commit_allowed = True | False`. If `False`, the action must not execute.
+Guard protects the path it wraps. It does not govern other ways of performing the same action unless those paths are independently restricted.
 
 ## Start here
 
-```bash
-pip install waveframe-guard
-```
+[Try the local Ledger evaluation package](https://github.com/Waveframe-Labs/waveframe-ledger-evaluation) or start with the [Guard SDK documentation](https://pypi.org/project/waveframe-guard/0.19.1/).
 
-## Public repositories
+## Public components
 
-- **Waveframe Ledger** — governance compilation + publication infrastructure
+- **Waveframe Ledger** — reviewed policy meaning and versioned authority
 - **Waveframe Guard** — runtime execution enforcement SDK
 - **CRI-CORE** — deterministic enforcement kernel
 - **CRI-CORE Contract Compiler** — compiles governance policy into contracts
